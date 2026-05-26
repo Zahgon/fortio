@@ -19,19 +19,11 @@ package bincommon
 // Do not add any external dependencies we want to keep fortio minimal.
 
 import (
-	"context"
 	"flag"
-	"net/http"
-	"os"
-	"reflect"
-	"strings"
 
 	"fortio.org/dflag"
 	"fortio.org/fortio/fhttp"
-	"fortio.org/fortio/fnet"
 	"fortio.org/fortio/periodic"
-	"fortio.org/log"
-	"fortio.org/safecast"
 )
 
 // FortioHook is used in fortio/cli and fortio/rapi to customize the run and introduce for instance clienttrace
@@ -99,130 +91,55 @@ var (
 // SharedMain is the common part of main from fortio_main and fcurl.
 // It sets up the common flags, the rest of usage/argument/flag handling
 // is now moved to the [fortio.org/cli] and [fortio.org/scli] packages.
-func SharedMain() {
-	flag.Func("H",
-		"Additional HTTP header(s) or gRPC metadata. Multiple `key:value` pairs can be passed using multiple -H.",
-		httpOpts.AddAndValidateExtraHeader)
-	flag.IntVar(&fhttp.BufferSizeKb, "httpbufferkb", fhttp.BufferSizeKb,
-		"Size of the buffer (max data size) for the optimized HTTP client in `kbytes`")
-	flag.BoolVar(&fhttp.CheckConnectionClosedHeader, "httpccch", fhttp.CheckConnectionClosedHeader,
-		"Check for Connection: Close Header")
-	// FlagResolveIPType indicates which IP types to resolve.
-	// With round-robin resolution now the default, you are likely to get IPv6 which may not work if
-	// use both type (`ip`). In particular some test environments like the CI do have IPv6
-	// for localhost but fail to connect. So we made the default ip4 only.
-	dflag.Flag("resolve-ip-type", fnet.FlagResolveIPType)
-	// FlagResolveMethod decides which method to use when multiple IPs are returned for a given name
-	// default assumes one gets all the IPs in the first call and does round-robin across these.
-	// first just picks the first answer, rr rounds robin on each answer.
-	dflag.Flag("dns-method", fnet.FlagResolveMethod)
-	dflag.Flag("echo-server-default-params", fhttp.DefaultEchoServerParams)
-	dflag.FlagBool("proxy-all-headers", fhttp.Fetch2CopiesAllHeader)
-	dflag.Flag("server-idle-timeout", fhttp.ServerIdleTimeout)
-	// MaxDelay is the maximum delay allowed for the echoserver responses.
-	// It is a dynamic flag with default value of 1.5s so we can test the default 1s timeout in envoy.
-	dflag.Flag("max-echo-delay", fhttp.MaxDelay)
-	// call [scli.ServerMain()] to complete the setup.
-}
+func SharedMain() { _ = "STUB: not implemented"; return }
+
+// FlagResolveIPType indicates which IP types to resolve.
+// With round-robin resolution now the default, you are likely to get IPv6 which may not work if
+// use both type (`ip`). In particular some test environments like the CI do have IPv6
+// for localhost but fail to connect. So we made the default ip4 only.
+
+// FlagResolveMethod decides which method to use when multiple IPs are returned for a given name
+// default assumes one gets all the IPs in the first call and does round-robin across these.
+// first just picks the first answer, rr rounds robin on each answer.
+
+// MaxDelay is the maximum delay allowed for the echoserver responses.
+// It is a dynamic flag with default value of 1.5s so we can test the default 1s timeout in envoy.
+
+// call [scli.ServerMain()] to complete the setup.
 
 // FetchURL is fetching url content and exiting with 1 upon error.
 // common part between fortio_main and fcurl.
 func FetchURL(o *fhttp.HTTPOptions) {
+	_ = "STUB: not implemented"
 	// keepAlive could be just false when making 1 fetch, but it helps debugging
 	// the HTTP client when making a single request if using the flags
-	o.DataWriter = os.Stdout
-	client, _ := fhttp.NewClient(o)
-	// big gotcha that nil client isn't nil interface value (!)
-	if client == nil || reflect.ValueOf(client).IsNil() {
-		os.Exit(1) // error logged already
-	}
-	var code int
-	var dataLen int64
-	var header uint
-	if client.HasBuffer() {
-		// Fast client
-		var data []byte
-		var headerI int
-		code, data, headerI = client.Fetch(context.Background()) //nolint:staticcheck // keep using backward compatible Fetch for now
-		dataLen = safecast.MustConv[int64](len(data))
-		header = safecast.MustConv[uint](headerI)
-		if *curlHeadersStdout {
-			os.Stdout.Write(data)
-		} else {
-			os.Stderr.Write(data[:header])
-			os.Stdout.Write(data[header:])
-		}
-	} else {
-		code, dataLen, header = client.StreamFetch(context.Background())
-	}
-	log.LogVf("Fetch result code %d, data len %d, headerlen %d", code, dataLen, header)
-	if code != http.StatusOK {
-		log.Errf("Error status %d", code)
-		os.Exit(1)
-	}
+	return
 }
 
+// big gotcha that nil client isn't nil interface value (!)
+
+// error logged already
+
+// Fast client
+
+//nolint:staticcheck // keep using backward compatible Fetch for now
+
 // TLSInsecure returns true if -k or -https-insecure was passed.
-func TLSInsecure() bool {
-	TLSInsecure := *httpsInsecureFlag || *httpsInsecureFlagL
-	if TLSInsecure {
-		log.Infof("TLS certificates will not be verified, per flag request")
-	} else {
-		log.LogVf("Will verify TLS certificates, use -k / -https-insecure to disable")
-	}
-	return TLSInsecure
-}
+func TLSInsecure() bool { _ = "STUB: not implemented"; return false }
 
 // ConnectionReuseRangeValidator returns a validator function that checks if the connection reuse range is valid
 // and set in httpOpts.
 func ConnectionReuseRangeValidator(httpOpts *fhttp.HTTPOptions) func(string) error {
-	return func(value string) error {
-		return httpOpts.ValidateAndSetConnectionReuseRange(value)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SharedHTTPOptions is the flag->httpoptions transfer code shared between
 // fortio_main and fcurl. It also sets fhttp.DefaultHTTPOptions.
-func SharedHTTPOptions() *fhttp.HTTPOptions {
-	url := strings.TrimLeft(flag.Arg(0), " \t\r\n")
-	httpOpts.URL = url
-	httpOpts.HTTP10 = *http10Flag
-	httpOpts.H2 = *h2Flag
-	httpOpts.DisableFastClient = *stdClientFlag
-	httpOpts.DisableKeepAlive = !*keepAliveFlag
-	httpOpts.AllowHalfClose = *halfCloseFlag
-	httpOpts.Compression = *compressionFlag
-	httpOpts.HTTPReqTimeOut = *httpReqTimeoutFlag
-	httpOpts.Insecure = TLSInsecure()
-	httpOpts.Resolve = *resolve
-	httpOpts.UserCredentials = *userCredentialsFlag
-	if len(*contentTypeFlag) > 0 {
-		// only set content-type from flag if flag isn't empty as it can come also from -H content-type:...
-		httpOpts.ContentType = *contentTypeFlag
-	}
-	if *PayloadStreamFlag {
-		httpOpts.PayloadReader = os.Stdin
-	} else {
-		// Returns nil if file read error, an empty but non nil slice if no payload is requested.
-		httpOpts.Payload = fnet.GeneratePayload(*PayloadFileFlag, *PayloadSizeFlag, *PayloadFlag)
-		if httpOpts.Payload == nil {
-			// Error already logged
-			os.Exit(1)
-		}
-	}
-	httpOpts.UnixDomainSocket = *unixDomainSocketFlag
-	if *followRedirectsFlag {
-		httpOpts.FollowRedirects = true
-		httpOpts.DisableFastClient = true
-	}
-	httpOpts.CACert = *CACertFlag
-	httpOpts.Cert = *CertFlag
-	httpOpts.Key = *KeyFlag
-	httpOpts.MTLS = *mTLS
-	httpOpts.LogErrors = *LogErrorsFlag
-	httpOpts.SequentialWarmup = *warmupFlag
-	httpOpts.NoResolveEachConn = *NoReResolveFlag
-	httpOpts.MethodOverride = *MethodFlag
-	fhttp.DefaultHTTPOptions = &httpOpts
-	return &httpOpts
-}
+func SharedHTTPOptions() *fhttp.HTTPOptions { _ = "STUB: not implemented"; return nil }
+
+// only set content-type from flag if flag isn't empty as it can come also from -H content-type:...
+
+// Returns nil if file read error, an empty but non nil slice if no payload is requested.
+
+// Error already logged

@@ -17,7 +17,6 @@ package jrpc // import "fortio.org/fortio/jrpc"
 // Server side additional code (compared to jrpcClient.go).
 
 import (
-	"io"
 	"net/http"
 )
 
@@ -31,57 +30,36 @@ type ServerReply struct {
 }
 
 // NewErrorReply creates a new error reply with the message and err error.
-func NewErrorReply(message string, err error) *ServerReply {
-	res := ServerReply{Error: true, Message: message}
-	if err != nil {
-		res.Exception = err.Error()
-		res.ExceptionDetails = err
-	}
-	return &res
-}
+func NewErrorReply(message string, err error) *ServerReply { _ = "STUB: not implemented"; return nil }
 
 // Reply a struct as JSON (or just writes desired HTTP status code).
 func Reply[T any](w http.ResponseWriter, code int, data *T) error {
-	var bytes []byte
-	var err error
-	if data == nil {
-		w.WriteHeader(code)
-		return nil
-	}
-	w.Header().Set("Content-Type", "application/json")
-	bytes, err = Serialize(data)
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		return err
-	}
-	w.WriteHeader(code)
-	_, err = w.Write(bytes)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ReplyNoPayload is a short cut for Reply() with empty (nil) payload.
-func ReplyNoPayload(w http.ResponseWriter, code int) error {
-	return Reply[int](w, code, nil)
-}
+func ReplyNoPayload(w http.ResponseWriter, code int) error { _ = "STUB: not implemented"; return nil }
 
 // ReplyOk is a short cut for Reply() with http.StatusOK as the result code.
-func ReplyOk[T any](w http.ResponseWriter, data *T) error {
-	return Reply(w, http.StatusOK, data)
-}
+func ReplyOk[T any](w http.ResponseWriter, data *T) error { _ = "STUB: not implemented"; return nil }
 
 // ReplyClientError is a short cut for Reply() with http.StatusBadRequest as the result code.
 func ReplyClientError[T any](w http.ResponseWriter, data *T) error {
-	return Reply(w, http.StatusBadRequest, data)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ReplyServerError is a short cut for Reply() with http.StatusServiceUnavailable as the result code.
 func ReplyServerError[T any](w http.ResponseWriter, data *T) error {
-	return Reply(w, http.StatusServiceUnavailable, data)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ReplyError is to send back a client error with exception details.
 func ReplyError(w http.ResponseWriter, extraMsg string, err error) error {
-	return ReplyClientError(w, NewErrorReply(extraMsg, err))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ProcessRequest deserializes the expected type from the request body.
@@ -91,15 +69,10 @@ func ReplyError(w http.ResponseWriter, extraMsg string, err error) error {
 //	if err != nil {
 //	    _ = jrpc.ReplyError(w, "request error", err)
 //	}
-func ProcessRequest[Q any](r *http.Request) (*Q, error) {
-	data, err := io.ReadAll(r.Body)
-	if err != nil {
-		return nil, err
-	}
-	return Deserialize[Q](data)
-}
+func ProcessRequest[Q any](r *http.Request) (*Q, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Deprecated: use ProcessRequest instead.
 func HandleCall[Q any](_ http.ResponseWriter, r *http.Request) (*Q, error) {
-	return ProcessRequest[Q](r)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

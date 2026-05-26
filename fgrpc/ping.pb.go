@@ -19,10 +19,9 @@ import (
 	math "math"
 
 	proto "github.com/golang/protobuf/proto"
-)
 
-import (
 	context "context"
+
 	grpc "google.golang.org/grpc"
 )
 
@@ -46,38 +45,18 @@ type PingMessage struct {
 	DelayNanos int64  `protobuf:"varint,4,opt,name=delayNanos" json:"delayNanos,omitempty"`
 }
 
-func (m *PingMessage) Reset()                    { *m = PingMessage{} }
-func (m *PingMessage) String() string            { return proto.CompactTextString(m) }
-func (*PingMessage) ProtoMessage()               {}
-func (*PingMessage) Descriptor() ([]byte, []int) { return fileDescriptor0, []int{0} }
+func (m *PingMessage) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *PingMessage) String() string            { _ = "STUB: not implemented"; return "" }
+func (*PingMessage) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*PingMessage) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (m *PingMessage) GetSeq() int64 {
-	if m != nil {
-		return m.Seq
-	}
-	return 0
-}
+func (m *PingMessage) GetSeq() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *PingMessage) GetTs() int64 {
-	if m != nil {
-		return m.Ts
-	}
-	return 0
-}
+func (m *PingMessage) GetTs() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *PingMessage) GetPayload() string {
-	if m != nil {
-		return m.Payload
-	}
-	return ""
-}
+func (m *PingMessage) GetPayload() string { _ = "STUB: not implemented"; return "" }
 
-func (m *PingMessage) GetDelayNanos() int64 {
-	if m != nil {
-		return m.DelayNanos
-	}
-	return 0
-}
+func (m *PingMessage) GetDelayNanos() int64 { _ = "STUB: not implemented"; return 0 }
 
 func init() {
 	proto.RegisterType((*PingMessage)(nil), "fgrpc.PingMessage")
@@ -104,16 +83,13 @@ type pingServerClient struct {
 }
 
 func NewPingServerClient(cc *grpc.ClientConn) PingServerClient {
-	return &pingServerClient{cc}
+	_ = "STUB: not implemented"
+	return *new(PingServerClient)
 }
 
 func (c *pingServerClient) Ping(ctx context.Context, in *PingMessage, opts ...grpc.CallOption) (*PingMessage, error) {
-	out := new(PingMessage)
-	err := grpc.Invoke(ctx, "/fgrpc.PingServer/Ping", in, out, c.cc, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Server API for PingServer service
@@ -123,25 +99,13 @@ type PingServerServer interface {
 }
 
 func RegisterPingServerServer(s *grpc.Server, srv PingServerServer) {
-	s.RegisterService(&_PingServer_serviceDesc, srv)
+	_ = "STUB: not implemented"
+	return
 }
 
 func _PingServer_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PingMessage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(PingServerServer).Ping(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/fgrpc.PingServer/Ping",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PingServerServer).Ping(ctx, req.(*PingMessage))
-	}
-	return interceptor(ctx, in, info, handler)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _PingServer_serviceDesc = grpc.ServiceDesc{

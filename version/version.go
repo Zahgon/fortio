@@ -31,24 +31,26 @@ var (
 // not built from tag / not `go install fortio.org/fortio@latest`
 // version.Short() is the overall project version (used to version json
 // output too).
-func Short() string {
-	return shortVersion
-}
+func Short() string { _ = "STUB: not implemented"; return "" }
 
 // Long returns the long fortio version and build information.
 // Format is "X.Y.X hash go-version processor os".
 func Long() string {
-	return longVersion
+	_ = "STUB: not implemented"
+
+	// Full returns the Long version + all the run time BuildInfo, ie
+	// all the dependent modules and version and hash as well.
+	return ""
 }
 
-// Full returns the Long version + all the run time BuildInfo, ie
-// all the dependent modules and version and hash as well.
 func Full() string {
-	return fullVersion
+	_ = "STUB: not implemented"
+
+	// This "burns in" the fortio version. we need to get the "right" versions though.
+	// depending if we are a module or main.
+	return ""
 }
 
-// This "burns in" the fortio version. we need to get the "right" versions though.
-// depending if we are a module or main.
 func init() { //nolint:gochecknoinits // we do need an init for this
 	shortVersion, longVersion, fullVersion = version.FromBuildInfoPath("fortio.org/fortio")
 }

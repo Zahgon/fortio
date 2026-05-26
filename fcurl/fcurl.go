@@ -18,23 +18,9 @@ package main
 
 import (
 	"os"
-
-	"fortio.org/cli"
-	"fortio.org/fortio/bincommon"
-	"fortio.org/log"
 )
 
-func Main() int {
-	cli.ProgramName = "Φορτίο fortio-curl"
-	cli.ArgsHelp = "url"
-	cli.MinArgs = 1
-	bincommon.SharedMain()
-	cli.Main()
-	o := bincommon.SharedHTTPOptions()
-	log.Debugf("Running curl with %+v", o)
-	bincommon.FetchURL(o)
-	return 0
-}
+func Main() int { _ = "STUB: not implemented"; return 0 }
 
 func main() {
 	os.Exit(Main())
